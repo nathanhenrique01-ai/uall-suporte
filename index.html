@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fale com o Suporte - Uall Solutions</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    height: 100vh; 
+    background-color: #f0f2f5;
+    margin: 0;
+  }
+  .card { 
+    background: white; 
+    padding: 30px; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+    width: 100%; 
+    max-width: 400px;
+  }
+  .logo {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .logo img {
+    max-width: 200px;
+    height: auto;
+  }
+  h2 {
+    text-align: center;
+    color: #333;
+    margin-top: 0;
+  }
+  p {
+    text-align: center;
+    color: #666;
+  }
+  input, textarea { 
+    width: 100%; 
+    padding: 10px; 
+    margin: 10px 0; 
+    border: 1px solid #ddd; 
+    border-radius: 5px; 
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+  button { 
+    width: 100%; 
+    padding: 12px; 
+    background-color: #25D366; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    font-size: 16px;
+    margin-top: 10px;
+  }
+  button:hover { 
+    background-color: #1ebc57; 
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo">
+    <img src="https://uallsolutions.com.br/_next/static/media/uall-logo.87750dfc.webp" alt="Uall Solutions">
+  </div>
+  
+  <h2>Fale com o Suporte</h2>
+  <p>Preencha abaixo para iniciar o atendimento:</p>
+  
+  <input type="text" id="nome" placeholder="Seu Nome" required>
+  <input type="text" id="empresa" placeholder="Sua Empresa">
+  <input type="email" id="email" placeholder="Seu E-mail" required>
+  <textarea id="pedido" placeholder="O que você precisa?" rows="3"></textarea>
+  
+  <button onclick="enviarProZap()">Iniciar Conversa no WhatsApp</button>
+</div>
+
+<script>
+  function enviarProZap() {
+    // 1. Pega os valores que a pessoa digitou
+    var nome = document.getElementById("nome").value;
+    var empresa = document.getElementById("empresa").value;
+    var email = document.getElementById("email").value;
+    var pedido = document.getElementById("pedido").value;
+
+    // 2. Verifica se preencheu o básico
+    if(nome === "" || email === "") {
+      alert("Por favor, preencha pelo menos Nome e E-mail.");
+      return;
+    }
+
+    // 3. Monta a mensagem bonitinha
+    var mensagem = "Olá, preciso de suporte.\n\n" +
+                   "👤 Nome: " + nome + "\n" +
+                   "🏢 Empresa: " + empresa + "\n" +
+                   "📧 E-mail: " + email + "\n" +
+                   "📝 Preciso de: " + pedido;
+
+    // 4. Cria o link final (codificando os textos para URL)
+    var numero = "551152001762";
+    var link = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagem);
+
+    // 5. Abre o WhatsApp
+    window.open(link, '_blank');
+  }
+</script>
+
+</body>
+</html>
